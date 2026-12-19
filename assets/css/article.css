@@ -89,6 +89,7 @@
   margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
   padding-top: clamp(2rem, 1.6rem + 1.5vw, 3rem);
   border-top: 1px solid var(--color-border);
+  max-width: 60ch;
 }
 
 .briefs h2 { font-size: clamp(1.4rem, 1.25rem + 0.7vw, 1.8rem); }
@@ -103,7 +104,34 @@
   padding-block: 0.9rem;
   border-top: 1px solid var(--color-border);
   line-height: 1.6;
+  text-wrap: pretty;
 }
 .briefs__item:first-child { border-top: none; }
 
 .briefs__item strong { color: var(--color-ink); }
+
+/* ---- Sources ---- */
+.sources {
+  margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
+  padding-top: clamp(2rem, 1.6rem + 1.5vw, 3rem);
+  border-top: 1px solid var(--color-border);
+  max-width: 60ch;
+}
+
+.sources__title {
+  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
+  color: var(--color-ink-soft);
+}
+
+.sources__list {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+}
+
+.sources__list a {
+  color: var(--color-ink-soft);
+  text-decoration-color: var(--color-muted);
+}
+.sources__list a:hover { color: var(--color-brand); text-decoration-color: var(--color-brand); }
