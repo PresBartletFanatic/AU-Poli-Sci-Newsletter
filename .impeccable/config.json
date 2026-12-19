@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "about.html"
+        ],
+        "createdAt": "2026-12-19T05:49:18.070Z",
+        "reason": "clamp()-based section padding; verified 0 findings on live rendered page, static regex scan can't resolve clamp()"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "contact.html"
+        ],
+        "createdAt": "2026-12-19T05:49:18.085Z",
+        "reason": "clamp()-based section padding; verified 0 findings on live rendered page, static regex scan can't resolve clamp()"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-19T05:49:18.099Z",
+        "reason": "clamp()-based section padding; verified 0 findings on live rendered page, static regex scan can't resolve clamp()"
+      }
+    ]
+  }
+}
