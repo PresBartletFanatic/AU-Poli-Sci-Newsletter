@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newsletter — Augusta University Political Science Club</title>
+<meta name="description" content="Browse newsletter issues from the Augusta University Political Science Club.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#003359">
+<link rel="stylesheet" href="assets/fonts/public-sans/font.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap site-header__row">
+    <a class="brand" href="index.html">
+      <span class="brand__mark" aria-hidden="true">AU</span>
+      <span class="brand__name">Augusta University Political Science Club</span>
+    </a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
+      Menu
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="newsletter.html" aria-current="page">Newsletter</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section" style="border-top:none; padding-block-end: 0;">
+    <div class="wrap">
+      <div class="section__head">
+        <h1>Newsletter</h1>
+      </div>
+      <div class="section__body measure">
+        <p>Every issue is written by club members and archived here as it's published. New to the club? Start with the most recent issue, or scroll back through past ones below.</p>
+      </div>
+
+      <ol class="issue-list">
+        <li class="issue-row">
+          <p class="issue-row__date placeholder">[Month Year]</p>
+          <div>
+            <span class="sample-tag">Sample issue</span>
+            <p class="issue-row__title"><span class="placeholder">[Issue title]</span></p>
+            <p class="issue-row__blurb placeholder">[Replace this with a short, honest summary of what's actually in the first issue — a sentence or two is enough.]</p>
+            <a class="text-link issue-row__link" href="#">Read issue →</a>
+          </div>
+        </li>
+      </ol>
+
+      <p class="empty-note">This is a template issue — swap it for the club's real first issue when it's ready. Future issues get added above it, newest first, following the same pattern.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__row">
+    <p>&copy; <span id="year"></span> Augusta University Political Science Club. Student organization — not an official publication of Augusta University.</p>
+    <nav aria-label="Footer">
+      <ul class="site-footer__links">
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/js/nav.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
