@@ -238,9 +238,9 @@
 /* ---- Callout (get involved / placeholders) ---- */
 .callout {
   margin-top: 1.75rem;
-  border-left: 4px solid var(--color-brand);
-  background: var(--color-paper-tint);
-  border-radius: 0 var(--radius) var(--radius) 0;
+  border: 1.5px solid var(--color-border);
+  background: var(--color-paper);
+  border-radius: var(--radius);
   padding: 1.1rem 1.4rem;
 }
 
