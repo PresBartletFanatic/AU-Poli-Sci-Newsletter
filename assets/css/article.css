@@ -50,6 +50,22 @@
   max-width: 60ch;
 }
 
+.article__hero {
+  margin: 0;
+  max-width: 60ch;
+}
+.article__hero img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+.article__hero figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--color-ink-soft);
+}
+
 .draft-note {
   margin-top: 1.5rem;
   padding: 1.1rem 1.4rem;
@@ -76,6 +92,21 @@
 .secondary-piece h2 {
   margin-top: 0.4rem;
   font-size: clamp(1.2rem, 1.1rem + 0.4vw, 1.45rem);
+}
+
+.secondary-piece__image {
+  margin-top: 0.9rem;
+}
+.secondary-piece__image img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+.secondary-piece__image figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--color-ink-soft);
 }
 
 .secondary-piece p {

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — Augusta University Political Science Club</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../assets/fonts/public-sans/font.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="admin-wrap">
+
+  <section id="login-screen" class="panel">
+    <h1>Newsletter admin</h1>
+    <p class="hint">Local editor — only works while <code>admin/server.py</code> is running on your own machine. Nothing here touches the live site directly; it writes files you still review and push with git.</p>
+    <label>
+      Password
+      <input type="password" id="password-input" autocomplete="current-password">
+    </label>
+    <button type="button" class="btn btn-primary" id="login-btn">Enter</button>
+    <p class="error" id="login-error" hidden></p>
+  </section>
+
+  <section id="editor-screen" class="panel" hidden>
+    <div class="editor-head">
+      <h1>Newsletter admin</h1>
+      <button type="button" class="btn btn-quiet" id="logout-btn">Log out</button>
+    </div>
+
+    <label>
+      Editing
+      <select id="issue-select">
+        <option value="__new__">+ New issue</option>
+      </select>
+    </label>
+
+    <form id="issue-form">
+      <div class="field-row">
+        <label>
+          Issue number
+          <input type="number" id="f-issueNumber" min="1" required>
+        </label>
+        <label>
+          Status
+          <select id="f-status">
+            <option value="draft">Draft</option>
+            <option value="published">Published</option>
+          </select>
+        </label>
+      </div>
+
+      <label>
+        Title
+        <input type="text" id="f-title" required>
+      </label>
+
+      <div class="field-row">
+        <label>
+          Byline
+          <input type="text" id="f-byline" placeholder="Your name">
+        </label>
+        <label>
+          Date (full)
+          <input type="text" id="f-date" placeholder="December 19, 2026" required>
+        </label>
+        <label>
+          Date (short, for homepage)
+          <input type="text" id="f-dateShort" placeholder="December 2026">
+        </label>
+      </div>
+
+      <label>
+        Dek (shown at the top of the issue page, under the headline)
+        <textarea id="f-dek" rows="2" required></textarea>
+      </label>
+
+      <label>
+        Teaser (shown on the homepage &amp; archive listing — can tease more than just the lead story; leave blank to reuse the dek)
+        <textarea id="f-teaser" rows="2"></textarea>
+      </label>
+
+      <fieldset>
+        <legend>Hero image (optional)</legend>
+        <img id="hero-preview" class="image-preview" hidden>
+        <input type="file" id="f-heroImage" accept="image/*">
+        <label>
+          Alt text
+          <input type="text" id="f-heroImageAlt" placeholder="Describe the image for screen readers">
+        </label>
+        <label class="checkbox-label"><input type="checkbox" id="f-removeHeroImage"> Remove current image</label>
+      </fieldset>
+
+      <label>
+        Lead article body (separate paragraphs with a blank line)
+        <textarea id="f-body" rows="10" required></textarea>
+      </label>
+
+      <label>
+        Draft note (optional note shown above the fold — delete when the issue is final)
+        <textarea id="f-draftNote" rows="2"></textarea>
+      </label>
+
+      <fieldset>
+        <legend>Secondary piece (optional)</legend>
+        <label>
+          Eyebrow label
+          <input type="text" id="f-secondaryEyebrow" placeholder="e.g. 2028 GOP field">
+        </label>
+        <label>
+          Headline
+          <input type="text" id="f-secondaryHeadline">
+        </label>
+        <img id="secondary-preview" class="image-preview" hidden>
+        <input type="file" id="f-secondaryImage" accept="image/*">
+        <label>
+          Alt text
+          <input type="text" id="f-secondaryImageAlt" placeholder="Describe the image for screen readers">
+        </label>
+        <label class="checkbox-label"><input type="checkbox" id="f-removeSecondaryImage"> Remove current image</label>
+        <label>
+          Body (separate paragraphs with a blank line)
+          <textarea id="f-secondaryBody" rows="6"></textarea>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Briefs</legend>
+        <div id="briefs-list" class="repeat-list"></div>
+        <button type="button" class="btn btn-quiet" id="add-brief">+ Add brief</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Sources</legend>
+        <div id="sources-list" class="repeat-list"></div>
+        <button type="button" class="btn btn-quiet" id="add-source">+ Add source</button>
+      </fieldset>
+
+      <div class="submit-row">
+        <button type="submit" class="btn btn-primary" id="publish-btn">Publish</button>
+        <span id="publish-status"></span>
+      </div>
+    </form>
+  </section>
+
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

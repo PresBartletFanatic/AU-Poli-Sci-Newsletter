@@ -9,13 +9,40 @@ index.html          Home page
 newsletter.html      Newsletter archive
 about.html           Mission + leadership
 contact.html         Contact info
+issues/
+  issue-01.html, ...   Generated issue pages (don't hand-edit — see Admin below)
+  data/issue-01.json   The actual content behind each issue page
 assets/
   css/base.css        Colors, type, resets
   css/components.css  Header, hero, cards, footer, etc.
+  css/article.css      Single-issue page layout
   js/nav.js            Mobile menu toggle
   fonts/public-sans/   Self-hosted type (see OFL.txt for license)
   img/favicon.svg      Tab icon
+  img/issues/          Uploaded hero/secondary-piece images, per issue
+admin/
+  server.py            Local-only authoring tool (see Admin below)
 ```
+
+## Admin: writing and publishing issues
+
+Instead of hand-editing HTML, there's a small local admin tool for writing issues (title, byline, body text, briefs, sources, and optional hero/secondary images) through a form.
+
+```bash
+python3 admin/server.py
+```
+
+This prints a password and a URL (`http://localhost:8001/admin/`) — open that in a browser, enter the password, and use the form. **Publish** writes:
+
+- `issues/data/issue-0X.json` — the issue's content (source of truth)
+- `issues/issue-0X.html` — regenerated from that JSON
+- the archive list in `newsletter.html` and the featured card in `index.html` — regenerated from *all* issues' JSON files, newest first
+
+It only runs on your own machine — nothing in `admin/` is part of the live site's functionality (even if it ends up visible on GitHub Pages, there's no server there to answer its requests, so it's inert). The password lives in `admin/.admin-secret`, which is gitignored; delete that file to generate a new one.
+
+**Still review what it generates and commit with git yourself** — publishing doesn't do that automatically.
+
+To hand-edit `newsletter.html` or `index.html` directly instead, keep the `<!-- ISSUES:START -->`/`<!-- FEATURED:START -->` marker comments intact, or the admin tool won't know where to insert generated content next time.
 
 ## Things to fill in before launch
 
@@ -23,8 +50,8 @@ Search each page for text in `[brackets]` — those are placeholders, not real c
 
 - **about.html** — mission statement wording, leadership names/roles
 - **contact.html** — real email, meeting day/time/location, social handles
-- **index.html** — latest issue title/blurb/date, meeting day/time/location
-- **newsletter.html** — replace the sample issue with the club's actual first issue, then add new `<li class="issue-row">` entries above it (newest first) as more issues come out
+- **index.html** — meeting day/time/location (the latest-issue card is managed by the admin tool, see below)
+- **issues/issue-01.html** — still a draft; add a byline and verify facts before calling it final (see the note on the page itself), then set its status to "published" in the admin tool
 
 ## Brand colors
 

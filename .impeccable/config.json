@@ -29,6 +29,15 @@
         ],
         "createdAt": "2026-12-19T05:49:18.099Z",
         "reason": "clamp()-based section padding; verified 0 findings on live rendered page, static regex scan can't resolve clamp()"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "admin/index.html"
+        ],
+        "createdAt": "2026-12-20T05:31:05.990Z",
+        "reason": "hidden <img> preview elements with no src until JS sets one in edit mode; not shipped broken images, this page never ships to the live site"
       }
     ]
   }
