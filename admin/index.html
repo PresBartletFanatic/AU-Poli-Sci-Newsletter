@@ -30,6 +30,12 @@
       <button type="button" class="btn btn-quiet" id="logout-btn">Log out</button>
     </div>
 
+    <div class="tab-nav">
+      <button type="button" class="tab-btn active" data-tab="issues-tab">Issues</button>
+      <button type="button" class="tab-btn" data-tab="site-tab">Site info</button>
+    </div>
+
+    <div id="issues-tab" class="tab-panel">
     <label>
       Editing
       <select id="issue-select">
@@ -143,6 +149,74 @@
         <span id="publish-status"></span>
       </div>
     </form>
+    </div>
+
+    <div id="site-tab" class="tab-panel" hidden>
+      <p class="hint">Edits the club's About, Contact, and homepage "Get involved" info. These aren't tied to any issue — publish any time.</p>
+      <form id="site-form">
+        <label>
+          Mission statement
+          <textarea id="s-mission" rows="3" placeholder="What is the club about, and who is it for?"></textarea>
+        </label>
+
+        <fieldset>
+          <legend>Leadership</legend>
+          <div class="field-row">
+            <label>
+              President
+              <input type="text" id="s-president">
+            </label>
+            <label>
+              Vice President
+              <input type="text" id="s-vicePresident">
+            </label>
+          </div>
+          <div class="field-row">
+            <label>
+              Newsletter Editor
+              <input type="text" id="s-newsletterEditor">
+            </label>
+            <label>
+              Faculty Advisor
+              <input type="text" id="s-facultyAdvisor">
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Contact</legend>
+          <label>
+            Email
+            <input type="text" id="s-email" placeholder="polisciclub@augusta.edu">
+          </label>
+          <div class="field-row">
+            <label>
+              Meeting day &amp; time
+              <input type="text" id="s-meetingWhen" placeholder="Thursdays, 6:00pm">
+            </label>
+            <label>
+              Meeting location
+              <input type="text" id="s-meetingWhere" placeholder="Allgood Hall, Room 157">
+            </label>
+          </div>
+          <div class="field-row">
+            <label>
+              Instagram handle
+              <input type="text" id="s-instagram" placeholder="@augustapolisci">
+            </label>
+            <label>
+              Campus mail / mailbox
+              <input type="text" id="s-campusMail">
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="submit-row">
+          <button type="submit" class="btn btn-primary" id="site-publish-btn">Publish</button>
+          <span id="site-publish-status"></span>
+        </div>
+      </form>
+    </div>
   </section>
 
 </div>

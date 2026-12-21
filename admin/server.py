@@ -26,7 +26,21 @@ DATA_DIR = ROOT / "issues" / "data"
 ISSUES_DIR = ROOT / "issues"
 IMG_DIR = ROOT / "assets" / "img" / "issues"
 SECRET_FILE = ADMIN_DIR / ".admin-secret"
+SITE_FILE = ROOT / "data" / "site.json"
 PORT = 8001
+
+DEFAULT_SITE = {
+    "mission": "",
+    "president": "",
+    "vicePresident": "",
+    "newsletterEditor": "",
+    "facultyAdvisor": "",
+    "email": "",
+    "meetingWhen": "",
+    "meetingWhere": "",
+    "instagram": "",
+    "campusMail": "",
+}
 
 
 def get_or_create_password():
@@ -55,6 +69,135 @@ def render_image_figure(image, css_class):
     src = f"../{image['src']}"
     alt = esc_attr(image.get("alt", ""))
     return f'\n        <figure class="{css_class}">\n          <img src="{src}" alt="{alt}">\n        </figure>'
+
+
+def load_site_data():
+    if SITE_FILE.exists():
+        data = dict(DEFAULT_SITE)
+        data.update(json.loads(SITE_FILE.read_text()))
+        return data
+    return dict(DEFAULT_SITE)
+
+
+def render_mission_fragment(site):
+    mission = (site.get("mission") or "").strip()
+    if mission:
+        return f"        <p>{esc(mission)}</p>"
+    default = (
+        "The Augusta University Political Science Club is a student organization for anyone "
+        "interested in government, policy, and current events. We publish a newsletter, host "
+        "discussions, and give students a space to think through political questions together "
+        "\u2014 adjust this mission statement in the admin tool to match how your club actually operates."
+    )
+    return f'        <p class="placeholder">{esc(default)}</p>'
+
+
+def render_leadership_fragment(site):
+    roles = [
+        ("president", "President"),
+        ("vicePresident", "Vice President"),
+        ("newsletterEditor", "Newsletter Editor"),
+        ("facultyAdvisor", "Faculty Advisor"),
+    ]
+    rows = []
+    for key, label in roles:
+        name = (site.get(key) or "").strip()
+        if name:
+            name_html = f'<span class="people-row__name">{esc(name)}</span>'
+        else:
+            name_html = f'<span class="people-row__name placeholder">[{esc(label)} name]</span>'
+        rows.append(
+            f'          <li class="people-row">\n'
+            f'            {name_html}\n'
+            f'            <span class="people-row__role">{esc(label)}</span>\n'
+            f'          </li>'
+        )
+    return "\n".join(rows)
+
+
+def _value_or_placeholder(value, placeholder):
+    value = (value or "").strip()
+    if value:
+        return esc(value), ""
+    return placeholder, ' class="placeholder"'
+
+
+def render_contact_fragment(site):
+    email = (site.get("email") or "").strip()
+    if email:
+        email_html = f'<a class="text-link" href="mailto:{esc_attr(email)}">{esc(email)}</a>'
+    else:
+        email_html = '<a class="text-link placeholder" href="mailto:polisciclub@augusta.edu">[polisciclub@augusta.edu]</a>'
+
+    when = (site.get("meetingWhen") or "").strip()
+    where = (site.get("meetingWhere") or "").strip()
+    if when or where:
+        meeting_text = esc(", ".join(p for p in (when, where) if p))
+        meeting_cls = ""
+    else:
+        meeting_text = "[Add meeting day, time, and location]"
+        meeting_cls = ' class="placeholder"'
+
+    instagram_text, instagram_cls = _value_or_placeholder(site.get("instagram"), "[@handle]")
+    campus_text, campus_cls = _value_or_placeholder(
+        site.get("campusMail"), "[Student org mailbox / department, if applicable]"
+    )
+
+    return f"""        <div class="contact-item">
+          <dt>Email</dt>
+          <dd>{email_html}</dd>
+        </div>
+        <div class="contact-item">
+          <dt>Meetings</dt>
+          <dd{meeting_cls}>{meeting_text}</dd>
+        </div>
+        <div class="contact-item">
+          <dt>Instagram</dt>
+          <dd{instagram_cls}>{instagram_text}</dd>
+        </div>
+        <div class="contact-item">
+          <dt>Campus mail</dt>
+          <dd{campus_cls}>{campus_text}</dd>
+        </div>"""
+
+
+def render_meeting_fragment(site):
+    when_text, when_cls = _value_or_placeholder(site.get("meetingWhen"), "[Add meeting day &amp; time]")
+    where_text, where_cls = _value_or_placeholder(site.get("meetingWhere"), "[Add building &amp; room]")
+    return f"""            <dt>When</dt>
+            <dd{when_cls}>{when_text}</dd>
+            <dt>Where</dt>
+            <dd{where_cls}>{where_text}</dd>
+            <dt>Contact</dt>
+            <dd><a class="text-link" href="contact.html">Get in touch</a></dd>"""
+
+
+def publish_site(fields):
+    data = dict(DEFAULT_SITE)
+    for key in DEFAULT_SITE:
+        if key in fields:
+            data[key] = (fields[key] or "").strip()
+
+    SITE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    SITE_FILE.write_text(json.dumps(data, indent=2) + "\n")
+
+    about_path = ROOT / "about.html"
+    about_content = about_path.read_text()
+    about_content = replace_between(about_content, "<!-- MISSION:START -->", "<!-- MISSION:END -->", render_mission_fragment(data))
+    about_content = replace_between(about_content, "<!-- LEADERSHIP:START -->", "<!-- LEADERSHIP:END -->", render_leadership_fragment(data))
+    about_path.write_text(about_content)
+
+    contact_path = ROOT / "contact.html"
+    contact_content = contact_path.read_text()
+    contact_content = replace_between(contact_content, "<!-- CONTACT:START -->", "<!-- CONTACT:END -->", render_contact_fragment(data))
+    contact_path.write_text(contact_content)
+
+    index_path = ROOT / "index.html"
+    index_content = index_path.read_text()
+    index_content = replace_between(index_content, "<!-- MEETING:START -->", "<!-- MEETING:END -->", render_meeting_fragment(data))
+    index_path.write_text(index_content)
+
+    return data
 
 
 def load_all_issues():
@@ -448,37 +591,60 @@ class Handler(BaseHTTPRequestHandler):
                 self._send_json(json.loads(f.read_text()))
             else:
                 self._send_json({"error": "not found"}, 404)
+        elif path == "/admin/api/site":
+            self._send_json(load_site_data())
         elif path.startswith("/assets/"):
             self._serve_static(path.lstrip("/"), base_dir=ROOT)
         else:
             self.send_error(404)
 
     def do_POST(self):
-        if self.path != "/admin/api/publish":
+        if self.path == "/admin/api/publish":
+            length = int(self.headers.get("Content-Length", 0))
+            body = self.rfile.read(length)
+            content_type = self.headers.get("Content-Type", "")
+            m = re.search(r"boundary=(.+)", content_type)
+            if not m:
+                self._send_json({"ok": False, "error": "Bad request"}, 400)
+                return
+            boundary = m.group(1).strip('"').encode()
+            fields, files = parse_multipart(body, boundary)
+
+            password = get_or_create_password()
+            if not hmac.compare_digest(fields.get("password", ""), password):
+                self._send_json({"ok": False, "error": "Wrong password"}, 401)
+                return
+
+            try:
+                issue_id = publish_issue(fields, files)
+            except Exception as e:
+                self._send_json({"ok": False, "error": str(e)}, 400)
+                return
+
+            self._send_json({"ok": True, "id": issue_id})
+        elif self.path == "/admin/api/publish-site":
+            length = int(self.headers.get("Content-Length", 0))
+            body = self.rfile.read(length)
+            try:
+                payload = json.loads(body.decode("utf-8"))
+            except Exception:
+                self._send_json({"ok": False, "error": "Bad request"}, 400)
+                return
+
+            password = get_or_create_password()
+            if not hmac.compare_digest(payload.get("password", ""), password):
+                self._send_json({"ok": False, "error": "Wrong password"}, 401)
+                return
+
+            try:
+                publish_site(payload)
+            except Exception as e:
+                self._send_json({"ok": False, "error": str(e)}, 400)
+                return
+
+            self._send_json({"ok": True})
+        else:
             self.send_error(404)
-            return
-        length = int(self.headers.get("Content-Length", 0))
-        body = self.rfile.read(length)
-        content_type = self.headers.get("Content-Type", "")
-        m = re.search(r"boundary=(.+)", content_type)
-        if not m:
-            self._send_json({"ok": False, "error": "Bad request"}, 400)
-            return
-        boundary = m.group(1).strip('"').encode()
-        fields, files = parse_multipart(body, boundary)
-
-        password = get_or_create_password()
-        if not hmac.compare_digest(fields.get("password", ""), password):
-            self._send_json({"ok": False, "error": "Wrong password"}, 401)
-            return
-
-        try:
-            issue_id = publish_issue(fields, files)
-        except Exception as e:
-            self._send_json({"ok": False, "error": str(e)}, 400)
-            return
-
-        self._send_json({"ok": True, "id": issue_id})
 
 
 def main():

@@ -15,6 +15,77 @@
   const briefsList = document.getElementById("briefs-list");
   const sourcesList = document.getElementById("sources-list");
 
+  const tabButtons = document.querySelectorAll(".tab-btn");
+  tabButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      tabButtons.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.hidden = panel.id !== btn.dataset.tab;
+      });
+    });
+  });
+
+  const siteForm = document.getElementById("site-form");
+  const sitePublishBtn = document.getElementById("site-publish-btn");
+  const sitePublishStatus = document.getElementById("site-publish-status");
+  const SITE_FIELDS = [
+    "mission",
+    "president",
+    "vicePresident",
+    "newsletterEditor",
+    "facultyAdvisor",
+    "email",
+    "meetingWhen",
+    "meetingWhere",
+    "instagram",
+    "campusMail",
+  ];
+
+  async function loadSiteData() {
+    const res = await fetch("/admin/api/site");
+    const data = await res.json();
+    for (const key of SITE_FIELDS) {
+      const el = document.getElementById(`s-${key}`);
+      if (el) el.value = data[key] || "";
+    }
+  }
+
+  siteForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    sitePublishStatus.textContent = "Publishing…";
+    sitePublishStatus.className = "";
+    sitePublishBtn.disabled = true;
+
+    const payload = { password: getPassword() };
+    for (const key of SITE_FIELDS) {
+      payload[key] = document.getElementById(`s-${key}`).value;
+    }
+
+    try {
+      const res = await fetch("/admin/api/publish-site", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      sitePublishBtn.disabled = false;
+      if (data.ok) {
+        sitePublishStatus.textContent = "Published. Review it, then commit with git.";
+        sitePublishStatus.className = "ok";
+      } else if (res.status === 401) {
+        showLogin("Session expired — log in again.");
+      } else {
+        sitePublishStatus.textContent = `Error: ${data.error}`;
+        sitePublishStatus.className = "err";
+      }
+    } catch (err) {
+      sitePublishBtn.disabled = false;
+      sitePublishStatus.textContent = `Request failed: ${err.message}`;
+      sitePublishStatus.className = "err";
+    }
+  });
+
   function getPassword() {
     return sessionStorage.getItem("admin-password") || "";
   }
@@ -31,6 +102,7 @@
     loginScreen.hidden = true;
     editorScreen.hidden = false;
     await loadIssueList();
+    await loadSiteData();
   }
 
   function showLogin(message) {
