@@ -33,8 +33,11 @@ DEFAULT_SITE = {
     "mission": "",
     "president": "",
     "vicePresident": "",
-    "newsletterEditor": "",
-    "facultyAdvisor": "",
+    "treasurer": "",
+    "secretary": "",
+    "facultyAdvisor1": "",
+    "facultyAdvisor2": "",
+    "facultyAdvisor3": "",
     "email": "",
     "meetingWhen": "",
     "meetingWhere": "",
@@ -96,8 +99,11 @@ def render_leadership_fragment(site):
     roles = [
         ("president", "President"),
         ("vicePresident", "Vice President"),
-        ("newsletterEditor", "Newsletter Editor"),
-        ("facultyAdvisor", "Faculty Advisor"),
+        ("treasurer", "Treasurer"),
+        ("secretary", "Secretary"),
+        ("facultyAdvisor1", "Faculty Advisor"),
+        ("facultyAdvisor2", "Faculty Advisor"),
+        ("facultyAdvisor3", "Faculty Advisor"),
     ]
     rows = []
     for key, label in roles:
