@@ -42,7 +42,6 @@ DEFAULT_SITE = {
     "meetingWhen": "",
     "meetingWhere": "",
     "instagram": "",
-    "campusMail": "",
 }
 
 
@@ -145,9 +144,6 @@ def render_contact_fragment(site):
         meeting_cls = ' class="placeholder"'
 
     instagram_text, instagram_cls = _value_or_placeholder(site.get("instagram"), "[@handle]")
-    campus_text, campus_cls = _value_or_placeholder(
-        site.get("campusMail"), "[Student org mailbox / department, if applicable]"
-    )
 
     return f"""        <div class="contact-item">
           <dt>Email</dt>
@@ -160,10 +156,6 @@ def render_contact_fragment(site):
         <div class="contact-item">
           <dt>Instagram</dt>
           <dd{instagram_cls}>{instagram_text}</dd>
-        </div>
-        <div class="contact-item">
-          <dt>Campus mail</dt>
-          <dd{campus_cls}>{campus_text}</dd>
         </div>"""
 
 

@@ -42,7 +42,6 @@
     "meetingWhen",
     "meetingWhere",
     "instagram",
-    "campusMail",
   ];
 
   async function loadSiteData() {

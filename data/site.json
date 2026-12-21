@@ -1,15 +1,14 @@
 {
-  "mission": "",
-  "president": "",
-  "vicePresident": "",
-  "treasurer": "",
-  "secretary": "",
-  "facultyAdvisor1": "",
-  "facultyAdvisor2": "",
-  "facultyAdvisor3": "",
+  "mission": "Keeping students politically engaged with current political events",
+  "president": "Avery Robinson",
+  "vicePresident": "Karis Williams",
+  "treasurer": "Matthew Lackey",
+  "secretary": "William Gorham",
+  "facultyAdvisor1": "Professor Jilani-Hyler",
+  "facultyAdvisor2": "Professor Cannon",
+  "facultyAdvisor3": "Dr. Gonzalez",
   "email": "TBD",
   "meetingWhen": "TBD",
   "meetingWhere": "TBD",
-  "instagram": "TBD",
-  "campusMail": "TBD"
+  "instagram": "TBD"
 }
