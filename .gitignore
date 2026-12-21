@@ -1,3 +1,4 @@
 .DS_Store
 .impeccable/hook.cache.json
 admin/.admin-secret
+ADMIN-PASSWORD.txt
