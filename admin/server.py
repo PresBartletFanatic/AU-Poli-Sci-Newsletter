@@ -294,7 +294,6 @@ def render_issue_html(data):
 <header class="site-header">
   <div class="wrap site-header__row">
     <a class="brand" href="../index.html">
-      <span class="brand__mark" aria-hidden="true">AU</span>
       <span class="brand__name">Augusta University Political Science Club</span>
     </a>
     <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
@@ -337,7 +336,7 @@ def render_issue_html(data):
 
 <footer class="site-footer">
   <div class="wrap site-footer__row">
-    <p>&copy; <span id="year"></span> Augusta University Political Science Club. Student organization — not an official publication of Augusta University.</p>
+    <p>&copy; <span id="year"></span> Augusta University Political Science Club. A student organization, not an official publication of Augusta University.</p>
     <nav aria-label="Footer">
       <ul class="site-footer__links">
         <li><a href="../newsletter.html">Newsletter</a></li>
