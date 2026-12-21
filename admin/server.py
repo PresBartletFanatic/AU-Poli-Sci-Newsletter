@@ -42,7 +42,30 @@ DEFAULT_SITE = {
     "meetingWhen": "",
     "meetingWhere": "",
     "instagram": "",
+    "heroLede": "",
+    "coversText": "",
+    "involvedIntro": "",
 }
+
+DEFAULT_HERO_LEDE = (
+    "The Political Science Club publishes a newsletter written by and for students "
+    "who want to think seriously about government, current events, and civic life. "
+    "No party line required."
+)
+
+DEFAULT_COVERS_TEXT = (
+    "Each issue comes out of whatever members are already arguing about that week. "
+    "Sometimes that's something happening right here at Augusta or around the CSRA; "
+    "other times it's a national story everyone's texting each other about. Every so "
+    "often someone writes something longer, working through an idea from class instead "
+    "of just reacting to the news. It's written by the club, not assigned by an editor, "
+    "so the mix shifts depending on who's got something to say."
+)
+
+DEFAULT_INVOLVED_INTRO = (
+    "The club is open to any Augusta University student with an interest in politics, "
+    "policy, or public affairs. No major required, no experience necessary."
+)
 
 
 def get_or_create_password():
@@ -170,6 +193,21 @@ def render_meeting_fragment(site):
             <dd><a class="text-link" href="contact.html">Get in touch</a></dd>"""
 
 
+def render_hero_lede_fragment(site):
+    text = (site.get("heroLede") or "").strip() or DEFAULT_HERO_LEDE
+    return f'        <p class="hero__lede">{esc(text)}</p>'
+
+
+def render_covers_fragment(site):
+    text = (site.get("coversText") or "").strip() or DEFAULT_COVERS_TEXT
+    return f"        <p>{esc(text)}</p>"
+
+
+def render_involved_intro_fragment(site):
+    text = (site.get("involvedIntro") or "").strip() or DEFAULT_INVOLVED_INTRO
+    return f"        <p>{esc(text)}</p>"
+
+
 def publish_site(fields):
     data = dict(DEFAULT_SITE)
     for key in DEFAULT_SITE:
@@ -193,6 +231,9 @@ def publish_site(fields):
     index_path = ROOT / "index.html"
     index_content = index_path.read_text()
     index_content = replace_between(index_content, "<!-- MEETING:START -->", "<!-- MEETING:END -->", render_meeting_fragment(data))
+    index_content = replace_between(index_content, "<!-- HERO_LEDE:START -->", "<!-- HERO_LEDE:END -->", render_hero_lede_fragment(data))
+    index_content = replace_between(index_content, "<!-- COVERS:START -->", "<!-- COVERS:END -->", render_covers_fragment(data))
+    index_content = replace_between(index_content, "<!-- INVOLVED_INTRO:START -->", "<!-- INVOLVED_INTRO:END -->", render_involved_intro_fragment(data))
     index_path.write_text(index_content)
 
     return data

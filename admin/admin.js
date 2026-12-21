@@ -42,6 +42,9 @@
     "meetingWhen",
     "meetingWhere",
     "instagram",
+    "heroLede",
+    "coversText",
+    "involvedIntro",
   ];
 
   async function loadSiteData() {
